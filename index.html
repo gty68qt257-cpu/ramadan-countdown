@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>العد التنازلي لرمضان 2026</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Tahoma, Arial, sans-serif;
+    background: url('6C069B56-4DD0-435F-BF47-EC8A05A49685.jpeg') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    text-align: center;
+}
+
+.overlay {
+    background: rgba(0, 0, 0, 0.6);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+#text {
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+#countdown {
+    font-size: 28px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 15px 25px;
+    border-radius: 12px;
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+    <h1>🌙 العد التنازلي لشهر رمضان 2026</h1>
+    <div id="text">عبدالملك القوت</div>
+    <div id="countdown">جارٍ التحميل...</div>
+</div>
+
+<script>
+// تاريخ متوقع لبداية رمضان 2026 (قد يختلف حسب الرؤية)
+const ramadanDate = new Date("March 19, 2026 00:00:00").getTime();
+
+setInterval(() => {
+    const now = new Date().getTime();
+    const diff = ramadanDate - now;
+
+    if (diff <= 0) {
+        document.getElementById("countdown").innerHTML = "🌙 رمضان مبارك!";
+        return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+        `${days} يوم | ${hours} ساعة | ${minutes} دقيقة | ${seconds} ثانية`;
+}, 1000);
+</script>
+</body>
+</html>
